@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/frontend/templates/index.html"
+    },
+    {
+      "source": "/static/(.*)",
+      "destination": "/frontend/static/$1"
+    }
+  ]
+}
