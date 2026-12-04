@@ -108,10 +108,14 @@ def _parse_sqlite_row(row):
                 d[col] = json.loads(d[col])
             except Exception:
                 pass
-    if "created_at" in d and isinstance(d["created_at"], str):
-        try:
-            d["created_at"] = datetime.fromisoformat(d["created_at"])
-        except Exception:
+    if "created_at" in d:
+        val = d["created_at"]
+        if isinstance(val, str):
+            try:
+                d["created_at"] = datetime.fromisoformat(val.replace("Z", "+00:00"))
+            except Exception:
+                d["created_at"] = datetime.now(timezone.utc)
+        elif val is None:
             d["created_at"] = datetime.now(timezone.utc)
     if "id" in d:
         d["_id"] = d["id"]
@@ -332,10 +336,10 @@ class _PgCursorWrapper:
         self._cur.execute(sql, converted)
 
     def fetchone(self):
-        return self._cur.fetchone()
+        return _parse_sqlite_row(self._cur.fetchone())
 
     def fetchall(self):
-        return self._cur.fetchall()
+        return [_parse_sqlite_row(r) for r in self._cur.fetchall()]
 
 
 @contextmanager
