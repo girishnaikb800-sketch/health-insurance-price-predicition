@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="app-shell">
+  <aside id="appSidebar" class="sidebar">
+    <div class="p-3 border-bottom border-secondary border-opacity-25 d-flex align-items-center gap-2">
+      <span class="logo-icon"><i class="fa-solid fa-heart-pulse"></i></span>
+      <div>
+        <div class="fw-bold text-white lh-1">HealthSure</div>
+        <small class="text-info" style="font-size:0.7rem;">User Portal</small>
+      </div>
+    </div>
+    <nav class="nav flex-column py-3 flex-grow-1">
+      <a class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">
+        <i class="fa-solid fa-gauge-high"></i> Dashboard
+      </a>
+      <a class="nav-link {% if request.endpoint == 'predict' %}active{% endif %}" href="{{ url_for('predict') }}">
+        <i class="fa-solid fa-calculator"></i> New Prediction
+      </a>
+      <a class="nav-link {% if request.endpoint == 'history' %}active{% endif %}" href="{{ url_for('history') }}">
+        <i class="fa-solid fa-clock-rotate-left"></i> Prediction History
+      </a>
+      <a class="nav-link {% if request.endpoint == 'profile' %}active{% endif %}" href="{{ url_for('profile') }}">
+        <i class="fa-solid fa-user-gear"></i> My Profile
+      </a>
+      <a class="nav-link {% if request.endpoint == 'insurance_info' %}active{% endif %}" href="{{ url_for('insurance_info') }}">
+        <i class="fa-solid fa-circle-info"></i> Insurance Information
+      </a>
+    </nav>
+    <div class="p-3 border-top border-secondary border-opacity-25">
+      <a class="btn btn-danger btn-sm w-100 d-flex align-items-center justify-content-center gap-2" href="{{ url_for('logout') }}">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </a>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-2">
+        <button id="sidebarToggle" class="btn btn-outline-secondary btn-sm d-lg-none">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <span class="fw-semibold text-secondary">{% block page_title %}Dashboard{% endblock %}</span>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <a href="{{ url_for('predict') }}" class="btn btn-primary btn-sm rounded-pill px-3">
+          <i class="fa-solid fa-plus me-1"></i> New Prediction
+        </a>
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-primary-subtle text-primary rounded-circle p-2"><i class="fa-solid fa-user"></i></span>
+          <span class="fw-medium small">{{ session.get('user_name', 'User') }}</span>
+          <a href="{{ url_for('logout') }}" class="btn btn-outline-danger btn-sm ms-2">
+            <i class="fa-solid fa-right-from-bracket me-1"></i>Logout
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-4 flex-grow-1">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for cat, msg in messages %}
+            <div class="alert alert-{{ cat }} alert-dismissible fade show" role="alert">
+              {{ msg }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}

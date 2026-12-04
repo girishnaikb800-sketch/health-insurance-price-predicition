@@ -1,0 +1,69 @@
+{% extends "user/layout.html" %}
+{% block title %}Prediction History — HealthSure{% endblock %}
+{% block page_title %}Prediction History{% endblock %}
+
+{% block content %}
+<div class="card card-modern p-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h5 class="fw-bold mb-0">Prediction History</h5>
+      <small class="text-muted">All your saved ML health insurance premium predictions</small>
+    </div>
+    <a href="{{ url_for('predict') }}" class="btn btn-primary btn-sm">
+      <i class="fa-solid fa-plus me-1"></i> New Prediction
+    </a>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Prediction ID</th>
+          <th>Date</th>
+          <th>Age</th>
+          <th>Annual Income</th>
+          <th>Dependents</th>
+          <th>Smoking Status</th>
+          <th>Predicted Premium</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in predictions %}
+        <tr>
+          <td><code>{{ p._id|string|truncate(10, True, '') }}</code></td>
+          <td>{{ p.created_at.strftime('%d-%m-%Y %H:%M') }}</td>
+          <td>{{ p.inputs.age }}</td>
+          <td>₹{{ "{:,.0f}".format(p.inputs.annual_income) }}</td>
+          <td>{{ p.inputs.dependents_label }}</td>
+          <td>
+            <span class="badge {% if p.inputs.smoking_status == 'Smoker' %}bg-danger-subtle text-danger{% else %}bg-success-subtle text-success{% endif %}">
+              {{ p.inputs.smoking_status }}
+            </span>
+          </td>
+          <td class="fw-bold text-primary">₹{{ "{:,.2f}".format(p.predicted_annual_inr) }}</td>
+          <td>
+            <div class="d-flex gap-1">
+              <a href="{{ url_for('prediction_result', pred_id=p._id) }}" class="btn btn-sm btn-outline-primary" title="View">
+                <i class="fa-solid fa-eye"></i>
+              </a>
+              <a href="{{ url_for('download_prediction_pdf', pred_id=p._id) }}" class="btn btn-sm btn-outline-success" title="Download PDF">
+                <i class="fa-solid fa-file-pdf"></i>
+              </a>
+              <form method="POST" action="{{ url_for('delete_prediction', pred_id=p._id) }}" onsubmit="return confirm('Delete this prediction?');">
+                <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="8" class="text-center text-muted py-4">No prediction history found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

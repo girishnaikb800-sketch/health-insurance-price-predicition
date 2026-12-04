@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Admin Login — HealthSure{% endblock %}
+{% block body %}
+<div class="min-vh-100 d-flex align-items-center py-5" style="background: linear-gradient(135deg, #0f2942, #1e3a5f);">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-5 col-lg-4">
+        <div class="card card-modern p-4 p-md-5">
+          <div class="text-center mb-4">
+            <div class="logo-icon mx-auto mb-3" style="width:52px;height:52px;font-size:1.5rem;">
+              <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <h4 class="fw-bold mb-1">Admin Login</h4>
+            <p class="text-muted small">Access Admin Dashboard</p>
+          </div>
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for cat, msg in messages %}
+                <div class="alert alert-{{ cat }} py-2 small">{{ msg }}</div>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+          <form method="POST" action="{{ url_for('admin_login') }}">
+            <div class="mb-3">
+              <label class="form-label">Admin Username or Email</label>
+              <input type="text" name="username" class="form-control" required>
+            </div>
+            <div class="mb-4">
+              <label class="form-label">Password</label>
+              <input type="password" name="password" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">Login</button>
+          </form>
+          <div class="text-center mt-3 small">
+            <a href="{{ url_for('index') }}" class="text-decoration-none"><i class="fa-solid fa-arrow-left me-1"></i> Back to Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

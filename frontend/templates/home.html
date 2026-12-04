@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+{% block body %}
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand-logo" href="{{ url_for('index') }}">
+      <span class="logo-icon"><i class="fa-solid fa-heart-pulse"></i></span>
+      <span>
+        <span class="d-block fs-5 lh-1">HealthSure</span>
+        <small class="text-muted fw-normal" style="font-size: 0.72rem;">Smart Health Insurance</small>
+      </span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+        <li class="nav-item"><a class="nav-link fw-medium" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link fw-medium" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link fw-medium" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link fw-medium" href="#how-it-works">How It Works</a></li>
+        <li class="nav-item"><a class="nav-link fw-medium" href="#contact">Contact</a></li>
+      </ul>
+      <div class="d-flex gap-2">
+        <a href="{{ url_for('login') }}" class="btn btn-outline-primary px-3">Login</a>
+        <a href="{{ url_for('register') }}" class="btn btn-primary px-3">Get Started</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="container mt-3">
+      {% for cat, msg in messages %}
+        <div class="alert alert-{{ cat }} alert-dismissible fade show" role="alert">
+          {{ msg }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<!-- Hero Section -->
+<section id="home" class="hero-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="section-badge mb-3"><i class="fa-solid fa-sparkles me-1"></i> AI-Powered Healthcare Analytics</span>
+        <h1 class="display-5 fw-bold text-dark mb-3">Smart Health Insurance Premium Prediction</h1>
+        <p class="lead text-secondary mb-4">
+          Predict your estimated health insurance cost using Artificial Intelligence and Machine Learning.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg px-4 rounded-pill">
+            Get Started <i class="fa-solid fa-arrow-right ms-2"></i>
+          </a>
+          <a href="#how-it-works" class="btn btn-outline-dark btn-lg px-4 rounded-pill">
+            <i class="fa-regular fa-circle-play me-2"></i>Learn More
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center">
+        <img src="{{ url_for('static', filename='img/hero-family.svg') }}" alt="Healthcare Family Illustration" class="img-fluid rounded-4 shadow-sm" style="max-height: 380px;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-badge mb-2">Core Capabilities</span>
+      <h2 class="fw-bold">Why Choose HealthSure?</h2>
+      <p class="text-muted">Built with Random Forest Regression (Scikit-learn), Neon PostgreSQL, and interactive analytics.</p>
+    </div>
+    <div class="row g-4 row-cols-1 row-cols-md-3 row-cols-lg-5">
+      <div class="col">
+        <div class="card feature-card h-100 p-4 text-center">
+          <div class="feature-icon-box mx-auto mb-3"><i class="fa-solid fa-brain"></i></div>
+          <h6 class="fw-bold">AI-Based Premium Prediction</h6>
+          <p class="small text-muted mb-0">Trained regression models estimate annual & monthly premiums from real data.</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card feature-card h-100 p-4 text-center">
+          <div class="feature-icon-box mx-auto mb-3"><i class="fa-solid fa-shield-heart"></i></div>
+          <h6 class="fw-bold">Smart Risk Assessment</h6>
+          <p class="small text-muted mb-0">Indicative Low, Moderate, or High risk indicators based on lifestyle inputs.</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card feature-card h-100 p-4 text-center">
+          <div class="feature-icon-box mx-auto mb-3"><i class="fa-solid fa-bolt"></i></div>
+          <h6 class="fw-bold">Instant Price Estimation</h6>
+          <p class="small text-muted mb-0">Live BMI calculation and instant ML inference with downloadable PDF reports.</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card feature-card h-100 p-4 text-center">
+          <div class="feature-icon-box mx-auto mb-3"><i class="fa-solid fa-lock"></i></div>
+          <h6 class="fw-bold">Secure User Accounts</h6>
+          <p class="small text-muted mb-0">Hashed passwords and role-based access for Users and Administrators.</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card feature-card h-100 p-4 text-center">
+          <div class="feature-icon-box mx-auto mb-3"><i class="fa-solid fa-clock-rotate-left"></i></div>
+          <h6 class="fw-bold">Prediction History</h6>
+          <p class="small text-muted mb-0">Every prediction is saved in Neon PostgreSQL for comparison and tracking over time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About & How It Works -->
+<section id="about" class="py-5 bg-white">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <span class="section-badge mb-2">About The Project</span>
+        <h2 class="fw-bold mb-3">Data-Driven Health Insurance Estimation</h2>
+        <p class="text-secondary">
+          HealthSure uses a trained <strong>Random Forest Regressor</strong> on the Medical Cost Personal Dataset
+          (<code>age</code>, <code>sex</code>, <code>bmi</code>, <code>children</code>, <code>smoker</code>, <code>region</code>)
+          with an 80/20 train-test split to deliver accurate, data-driven premium estimates.
+        </p>
+        <p class="small text-muted mb-0">
+          <i class="fa-solid fa-circle-info me-1 text-primary"></i>
+          Note: All estimates are educational ML-based projections and not official insurance quotations or medical diagnoses.
+        </p>
+      </div>
+      <div class="col-lg-6" id="how-it-works">
+        <div class="card card-modern p-4 border">
+          <h5 class="fw-bold mb-3"><i class="fa-solid fa-list-check text-primary me-2"></i>How It Works</h5>
+          <div class="d-flex gap-3 mb-3">
+            <span class="badge bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width:32px;height:32px;">1</span>
+            <div><strong>Create an Account:</strong> Register securely and access your personal dashboard.</div>
+          </div>
+          <div class="d-flex gap-3 mb-3">
+            <span class="badge bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width:32px;height:32px;">2</span>
+            <div><strong>Enter Your Details:</strong> Fill in personal, financial, family, and lifestyle information.</div>
+          </div>
+          <div class="d-flex gap-3">
+            <span class="badge bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width:32px;height:32px;">3</span>
+            <div><strong>Get Instant ML Estimate:</strong> View your estimated premium, risk level, charts, and PDF report.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="card card-modern p-4 p-md-5">
+          <h3 class="fw-bold text-center mb-2">Contact & Feedback</h3>
+          <p class="text-muted text-center mb-4">Have questions about our ML prediction system? Send us a message.</p>
+          <form method="POST" action="{{ url_for('contact') }}">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Your Name</label>
+                <input type="text" name="name" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email Address</label>
+                <input type="email" name="email" class="form-control" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Subject</label>
+                <input type="text" name="subject" class="form-control" placeholder="General Inquiry">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Message</label>
+                <textarea name="message" rows="3" class="form-control" required></textarea>
+              </div>
+              <div class="col-12 text-end">
+                <button type="submit" class="btn btn-primary px-4">Send Message</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-light py-4">
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+    <div class="d-flex align-items-center gap-2">
+      <span class="logo-icon"><i class="fa-solid fa-heart-pulse"></i></span>
+      <div>
+        <div class="fw-bold">HealthSure</div>
+        <small class="text-secondary">Health Insurance Price Prediction System using Machine Learning</small>
+      </div>
+    </div>
+    <div class="small text-secondary">
+      &copy; 2026 HealthSure Project | Contact: support@healthsure.com |
+      <a href="{{ url_for('admin_login') }}" class="text-info text-decoration-none ms-2">Admin Portal</a>
+    </div>
+  </div>
+</footer>
+{% endblock %}

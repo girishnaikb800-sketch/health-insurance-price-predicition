@@ -1,0 +1,194 @@
+{% extends "admin/layout.html" %}
+{% block title %}Admin Dashboard — HealthSure{% endblock %}
+{% block page_title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+  <h3 class="fw-bold mb-1">Admin Dashboard</h3>
+  <p class="text-muted mb-0">Overview of Health Insurance Prediction System</p>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat-card stat-blue p-4 h-100">
+      <div class="small opacity-75">Total Registered Users</div>
+      <div class="fs-2 fw-bold mt-1">{{ total_users }}</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat-card stat-green p-4 h-100">
+      <div class="small opacity-75">Total Predictions</div>
+      <div class="fs-2 fw-bold mt-1">{{ total_predictions }}</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat-card stat-purple p-4 h-100">
+      <div class="small opacity-75">Average Predicted Premium</div>
+      <div class="fs-3 fw-bold mt-1">₹{{ "{:,.0f}".format(avg_premium) }}</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat-card stat-amber p-4 h-100">
+      <div class="small opacity-75">Total Active Users</div>
+      <div class="fs-2 fw-bold mt-1">{{ active_users }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-8">
+    <div class="card card-modern p-4 h-100">
+      <h6 class="fw-bold mb-3">Monthly Prediction Statistics</h6>
+      <canvas id="monthlyPredChart" height="120"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card card-modern p-4 h-100">
+      <h6 class="fw-bold mb-3">Smoker vs Non-Smoker Predictions</h6>
+      <canvas id="smokerChart" height="180"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-4">
+    <div class="card card-modern p-4 h-100">
+      <h6 class="fw-bold mb-3">Age Group Analysis</h6>
+      <canvas id="ageGroupChart" height="190"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card card-modern p-4 h-100">
+      <h6 class="fw-bold mb-3">Insurance Premium Distribution</h6>
+      <canvas id="premiumDistChart" height="190"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card card-modern p-4 h-100">
+      <h6 class="fw-bold mb-3">User Registration Statistics</h6>
+      <canvas id="userRegChart" height="190"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card card-modern p-4 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="fw-bold mb-0"><i class="fa-solid fa-trophy text-primary me-2"></i>Random Forest Model Performance</h6>
+        <span class="badge bg-success-subtle text-success">Active</span>
+      </div>
+      {% set rf = metrics.get('models', {}).get('Random Forest Regressor', {}) %}
+      <div class="row g-2 small mb-3">
+        <div class="col-6"><div class="p-2 bg-light rounded">MAE: <strong>{{ rf.get('mae', '--') }}</strong></div></div>
+        <div class="col-6"><div class="p-2 bg-light rounded">MSE: <strong>{{ rf.get('mse', '--') }}</strong></div></div>
+        <div class="col-6"><div class="p-2 bg-light rounded">RMSE: <strong>{{ rf.get('rmse', '--') }}</strong></div></div>
+        <div class="col-6"><div class="p-2 bg-light rounded">R² Score: <strong>{{ rf.get('r2', '--') }}</strong></div></div>
+      </div>
+      <h6 class="fw-bold small text-muted mb-2">Quick Actions</h6>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('admin_dataset') }}" class="btn btn-sm btn-primary"><i class="fa-solid fa-upload me-1"></i>Dataset &amp; Retrain</a>
+        <a href="{{ url_for('admin_reports') }}" class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-chart-bar me-1"></i>Reports</a>
+        <a href="{{ url_for('admin_export_csv') }}" class="btn btn-sm btn-outline-success"><i class="fa-solid fa-file-csv me-1"></i>Export CSV</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card card-modern p-4 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="fw-bold mb-0"><i class="fa-solid fa-clock-rotate-left text-primary me-2"></i>Recent Predictions</h6>
+        <a href="{{ url_for('admin_predictions') }}" class="btn btn-sm btn-outline-primary">View All</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr><th>User</th><th>Age</th><th>BMI</th><th>Smoking</th><th>Premium</th><th>Date</th></tr>
+          </thead>
+          <tbody>
+            {% for p in recent_predictions %}
+            <tr>
+              <td>{{ p.user_name }}</td>
+              <td>{{ p.inputs.age }}</td>
+              <td>{{ p.inputs.bmi }}</td>
+              <td>{{ p.inputs.smoking_status }}</td>
+              <td class="fw-semibold">₹{{ "{:,.0f}".format(p.predicted_annual_inr) }}</td>
+              <td>{{ p.created_at.strftime('%d %b %Y') }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="text-center text-muted py-3">No predictions yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+fetch("{{ url_for('api_admin_stats') }}")
+  .then(r => r.json())
+  .then(data => {
+    const mpLabels = Object.keys(data.monthly_predictions);
+    const mpVals = Object.values(data.monthly_predictions);
+    new Chart(document.getElementById("monthlyPredChart"), {
+      type: "bar",
+      data: {
+        labels: mpLabels.length ? mpLabels : ["No Data"],
+        datasets: [{ label: "Predictions", data: mpVals.length ? mpVals : [0], backgroundColor: "#0d6efd", borderRadius: 6 }]
+      }
+    });
+
+    new Chart(document.getElementById("smokerChart"), {
+      type: "doughnut",
+      data: {
+        labels: ["Smoker", "Non-Smoker"],
+        datasets: [{
+          data: [data.smoker_counts["Smoker"] || 0, data.smoker_counts["Non-Smoker"] || 0],
+          backgroundColor: ["#ef4444", "#10b981"]
+        }]
+      },
+      options: { plugins: { legend: { position: "bottom" } } }
+    });
+
+    new Chart(document.getElementById("ageGroupChart"), {
+      type: "bar",
+      data: {
+        labels: Object.keys(data.age_groups),
+        datasets: [{ label: "Users", data: Object.values(data.age_groups), backgroundColor: "#6366f1", borderRadius: 6 }]
+      },
+      options: { plugins: { legend: { display: false } } }
+    });
+
+    new Chart(document.getElementById("premiumDistChart"), {
+      type: "pie",
+      data: {
+        labels: Object.keys(data.premium_buckets),
+        datasets: [{
+          data: Object.values(data.premium_buckets),
+          backgroundColor: ["#10b981", "#0ea5e9", "#f59e0b", "#ef4444"]
+        }]
+      },
+      options: { plugins: { legend: { position: "bottom" } } }
+    });
+
+    const urLabels = Object.keys(data.monthly_users);
+    const urVals = Object.values(data.monthly_users);
+    new Chart(document.getElementById("userRegChart"), {
+      type: "line",
+      data: {
+        labels: urLabels.length ? urLabels : ["No Data"],
+        datasets: [{
+          label: "Registrations",
+          data: urVals.length ? urVals : [0],
+          borderColor: "#0ea5e9",
+          backgroundColor: "rgba(14,165,233,0.15)",
+          fill: true,
+          tension: 0.3
+        }]
+      }
+    });
+  });
+</script>
+{% endblock %}

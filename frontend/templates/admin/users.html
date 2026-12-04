@@ -1,0 +1,83 @@
+{% extends "admin/layout.html" %}
+{% block title %}Manage Users — HealthSure{% endblock %}
+{% block page_title %}Manage Users{% endblock %}
+
+{% block content %}
+<div class="card card-modern p-4">
+  <h5 class="fw-bold mb-3">Registered Users</h5>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>User ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Registration Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td><code>{{ u._id|string|truncate(10, True, '') }}</code></td>
+          <td class="fw-semibold">{{ u.full_name }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.phone }}</td>
+          <td>{{ u.created_at.strftime('%d-%m-%Y') }}</td>
+          <td>
+            <span class="badge {% if u.status == 'active' %}bg-success{% else %}bg-secondary{% endif %}">
+              {{ u.status|title }}
+            </span>
+          </td>
+          <td>
+            <div class="d-flex gap-1">
+              <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#userModal{{ loop.index }}" title="View">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+              <form method="POST" action="{{ url_for('admin_toggle_user', user_id=u._id) }}">
+                <button type="submit" class="btn btn-sm btn-outline-warning" title="Toggle Status">
+                  <i class="fa-solid fa-power-off"></i>
+                </button>
+              </form>
+              <form method="POST" action="{{ url_for('admin_delete_user', user_id=u._id) }}" onsubmit="return confirm('Delete user and all their predictions?');">
+                <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </form>
+            </div>
+
+            <!-- View User Modal -->
+            <div class="modal fade" id="userModal{{ loop.index }}" tabindex="-1">
+              <div class="modal-dialog">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title">User Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                  </div>
+                  <div class="modal-body small">
+                    <p><strong>ID:</strong> {{ u._id }}</p>
+                    <p><strong>Name:</strong> {{ u.full_name }}</p>
+                    <p><strong>Email:</strong> {{ u.email }}</p>
+                    <p><strong>Phone:</strong> {{ u.phone }}</p>
+                    <p><strong>Age:</strong> {{ u.age or 'Not set' }}</p>
+                    <p><strong>Gender:</strong> {{ u.gender or 'Not set' }}</p>
+                    <p><strong>Status:</strong> {{ u.status|title }}</p>
+                    <p class="mb-0"><strong>Registered:</strong> {{ u.created_at.strftime('%d-%m-%Y %H:%M') }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="7" class="text-center text-muted py-4">No registered users yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

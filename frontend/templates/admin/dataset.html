@@ -1,0 +1,41 @@
+{% extends "admin/layout.html" %}
+{% block title %}Dataset Management — HealthSure{% endblock %}
+{% block page_title %}Dataset Management{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card card-modern p-4 h-100">
+      <h5 class="fw-bold mb-3">Dataset Summary</h5>
+      {% if eda %}
+        <ul class="list-group list-group-flush small">
+          <li class="list-group-item d-flex justify-content-between"><span>Raw Rows</span><strong>{{ eda.raw_rows }}</strong></li>
+          <li class="list-group-item d-flex justify-content-between"><span>Clean Rows</span><strong>{{ eda.clean_rows }}</strong></li>
+          <li class="list-group-item d-flex justify-content-between"><span>Duplicates Removed</span><strong>{{ eda.duplicates_removed }}</strong></li>
+          <li class="list-group-item d-flex justify-content-between"><span>Trained Features</span><strong>{{ eda.features_used | join(', ') }}</strong></li>
+        </ul>
+      {% else %}
+        <p class="text-muted small">No EDA summary found yet. Train the model to generate dataset statistics.</p>
+      {% endif %}
+      <form method="POST" action="{{ url_for('admin_dataset') }}" class="mt-4">
+        <input type="hidden" name="action" value="retrain">
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-rotate me-1"></i> Retrain ML Models</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card card-modern p-4 h-100">
+      <h5 class="fw-bold mb-3">Upload New Dataset (CSV)</h5>
+      <p class="small text-muted">Upload a CSV with columns: <code>age, sex, bmi, children, smoker, region, charges</code>. Models will retrain automatically.</p>
+      <form method="POST" action="{{ url_for('admin_dataset') }}" enctype="multipart/form-data">
+        <input type="hidden" name="action" value="upload">
+        <div class="mb-3">
+          <input type="file" name="dataset_file" accept=".csv" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-success"><i class="fa-solid fa-upload me-1"></i> Upload &amp; Retrain</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

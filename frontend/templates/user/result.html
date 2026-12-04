@@ -1,0 +1,113 @@
+{% extends "user/layout.html" %}
+{% block title %}Prediction Result — HealthSure{% endblock %}
+{% block page_title %}Prediction Result{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card card-modern p-4 p-md-5 text-center border-top border-4 border-primary">
+      <div class="mb-3">
+        <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">
+          <i class="fa-solid fa-circle-check me-1"></i> {{ prediction.model_name }}
+        </span>
+      </div>
+      <h5 class="text-uppercase text-muted fw-bold letter-spacing-1">YOUR ESTIMATED HEALTH INSURANCE PREMIUM</h5>
+      <div class="display-4 fw-extrabold text-primary my-2">
+        ₹{{ "{:,.0f}".format(prediction.predicted_annual_inr) }} <span class="fs-5 text-muted fw-normal">/ Year</span>
+      </div>
+      <div class="fs-5 text-secondary mb-4">
+        Estimated Monthly Premium: <strong>₹{{ "{:,.0f}".format(prediction.predicted_monthly_inr) }} / Month</strong>
+      </div>
+
+      <div class="row g-3 text-start bg-light rounded-4 p-3 mb-4">
+        <div class="col-6 col-md-4"><small class="text-muted d-block">Age</small><strong>{{ prediction.inputs.age }} yrs</strong></div>
+        <div class="col-6 col-md-4"><small class="text-muted d-block">BMI</small><strong>{{ prediction.inputs.bmi }} ({{ prediction.inputs.bmi_category }})</strong></div>
+        <div class="col-6 col-md-4"><small class="text-muted d-block">Smoking Status</small><strong>{{ prediction.inputs.smoking_status }}</strong></div>
+        <div class="col-6 col-md-4"><small class="text-muted d-block">Dependents</small><strong>{{ prediction.inputs.dependents_label }}</strong></div>
+        <div class="col-6 col-md-4"><small class="text-muted d-block">Annual Income</small><strong>₹{{ "{:,.0f}".format(prediction.inputs.annual_income) }}</strong></div>
+        <div class="col-6 col-md-4">
+          <small class="text-muted d-block">Risk Assessment</small>
+          <span class="badge bg-{{ prediction.risk_assessment.badge }}">
+            <i class="fa-solid {{ prediction.risk_assessment.icon }} me-1"></i>{{ prediction.risk_assessment.level }}
+          </span>
+        </div>
+      </div>
+
+      <div class="alert alert-primary small text-start">
+        <i class="fa-solid fa-robot me-1"></i>
+        Your estimated insurance premium is calculated using Machine Learning based on the information provided.
+      </div>
+      <div class="alert alert-warning small text-start mb-4">
+        <i class="fa-solid fa-triangle-exclamation me-1"></i>
+        <strong>Educational Notice:</strong> This is an educational ML-based estimate (trained on age, sex, BMI, children, smoker, region), not an actual insurance quotation, underwriting decision, or medically validated diagnosis.
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <a href="{{ url_for('download_prediction_pdf', pred_id=prediction._id) }}" class="btn btn-primary">
+          <i class="fa-solid fa-file-pdf me-1"></i> Download Prediction Report (PDF)
+        </a>
+        <button class="btn btn-outline-secondary" data-bs-toggle="collapse" data-bs-target="#fullDetails">
+          <i class="fa-solid fa-eye me-1"></i> View Prediction Details
+        </button>
+        <a href="{{ url_for('predict') }}" class="btn btn-outline-primary">
+          <i class="fa-solid fa-rotate-right me-1"></i> Predict Again
+        </a>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-dark">
+          <i class="fa-solid fa-gauge me-1"></i> Go to Dashboard
+        </a>
+      </div>
+
+      <div class="collapse mt-4 text-start" id="fullDetails">
+        <div class="card card-body bg-light border-0 small">
+          <h6 class="fw-bold">Full Submitted Profile</h6>
+          <div class="row g-2">
+            <div class="col-6">Gender: {{ prediction.inputs.gender }}</div>
+            <div class="col-6">Employment: {{ prediction.inputs.employment_type }}</div>
+            <div class="col-6">Marital Status: {{ prediction.inputs.marital_status }}</div>
+            <div class="col-6">Children: {{ prediction.inputs.children_label }}</div>
+            <div class="col-6">Alcohol: {{ prediction.inputs.alcohol }}</div>
+            <div class="col-6">Condition: {{ prediction.inputs.medical_condition }}</div>
+            <div class="col-6">Exercise: {{ prediction.inputs.exercise }}</div>
+            <div class="col-6">Medical History: {{ prediction.inputs.medical_history }}</div>
+          </div>
+          <hr>
+          <div><strong>Indicative Risk Factors:</strong> {{ prediction.risk_assessment.factors | join(', ') }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card card-modern p-4 h-100">
+      <h6 class="fw-bold mb-3"><i class="fa-solid fa-chart-column text-primary me-2"></i>Premium Comparison Chart</h6>
+      <p class="small text-muted">Comparison of your predicted annual premium against Non-Smoker vs Smoker baseline for your profile.</p>
+      <canvas id="comparisonChart" height="220"></canvas>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+new Chart(document.getElementById("comparisonChart"), {
+  type: "bar",
+  data: {
+    labels: ["Your Estimate", "Non-Smoker Baseline", "Smoker Baseline"],
+    datasets: [{
+      label: "Annual Premium (₹)",
+      data: [
+        {{ prediction.predicted_annual_inr }},
+        {{ prediction.comparison.non_smoker_inr }},
+        {{ prediction.comparison.smoker_inr }}
+      ],
+      backgroundColor: ["#0d6efd", "#10b981", "#ef4444"],
+      borderRadius: 8
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } }
+  }
+});
+</script>
+{% endblock %}

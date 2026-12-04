@@ -1,0 +1,89 @@
+{
+  "raw_rows": 1338,
+  "clean_rows": 1338,
+  "duplicates_removed": 0,
+  "missing_values_found": {
+    "age": 0,
+    "sex": 0,
+    "bmi": 0,
+    "children": 0,
+    "smoker": 0,
+    "region": 0,
+    "charges": 0
+  },
+  "columns": [
+    "age",
+    "sex",
+    "bmi",
+    "children",
+    "smoker",
+    "region",
+    "charges"
+  ],
+  "features_used": [
+    "age",
+    "bmi",
+    "children",
+    "sex",
+    "smoker",
+    "region"
+  ],
+  "target_column": "charges",
+  "numeric_summary": {
+    "age": {
+      "count": 1338.0,
+      "mean": 41.42,
+      "std": 13.7,
+      "min": 18.0,
+      "25%": 30.0,
+      "50%": 42.0,
+      "75%": 53.0,
+      "max": 64.0
+    },
+    "bmi": {
+      "count": 1338.0,
+      "mean": 31.25,
+      "std": 7.66,
+      "min": 18.02,
+      "25%": 24.53,
+      "50%": 31.12,
+      "75%": 37.94,
+      "max": 43.99
+    },
+    "children": {
+      "count": 1338.0,
+      "mean": 2.03,
+      "std": 1.41,
+      "min": 0.0,
+      "25%": 1.0,
+      "50%": 2.0,
+      "75%": 3.0,
+      "max": 4.0
+    },
+    "charges": {
+      "count": 1338.0,
+      "mean": 17737.34,
+      "std": 11381.9,
+      "min": 3794.65,
+      "25%": 10121.98,
+      "50%": 13927.59,
+      "75%": 18003.65,
+      "max": 50435.49
+    }
+  },
+  "smoker_counts": {
+    "no": 1060,
+    "yes": 278
+  },
+  "region_counts": {
+    "northeast": 351,
+    "southeast": 341,
+    "northwest": 337,
+    "southwest": 309
+  },
+  "sex_counts": {
+    "female": 672,
+    "male": 666
+  },
+  "generated_at": "2026-12-04T12:03:44.386784+00:00"
+}

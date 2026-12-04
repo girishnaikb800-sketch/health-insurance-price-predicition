@@ -1,0 +1,23 @@
+{
+  "best_model": "Random Forest Regressor",
+  "features": [
+    "age",
+    "bmi",
+    "children",
+    "sex",
+    "smoker",
+    "region"
+  ],
+  "target": "charges",
+  "train_samples": 1070,
+  "test_samples": 268,
+  "models": {
+    "Random Forest Regressor": {
+      "mae": 660.49,
+      "mse": 645915.42,
+      "rmse": 803.69,
+      "r2": 0.9954
+    }
+  },
+  "trained_at": "2026-12-04T12:03:44.979592+00:00"
+}

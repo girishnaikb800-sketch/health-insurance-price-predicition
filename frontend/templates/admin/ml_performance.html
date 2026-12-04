@@ -1,0 +1,70 @@
+{% extends "admin/layout.html" %}
+{% block title %}ML Performance — HealthSure{% endblock %}
+{% block page_title %}Machine Learning Performance{% endblock %}
+
+{% block content %}
+<div class="card card-modern p-4 mb-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h5 class="fw-bold mb-1">Model Evaluation Metrics</h5>
+      <small class="text-muted">Trained on features: {{ metrics.get('features', []) | join(', ') }}</small>
+    </div>
+    {% if metrics.get('best_model') %}
+      <span class="badge bg-success fs-6 px-3 py-2">Best Model: {{ metrics.best_model }}</span>
+    {% endif %}
+  </div>
+  <div class="table-responsive">
+    <table class="table table-bordered align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Algorithm</th>
+          <th>MAE</th>
+          <th>MSE</th>
+          <th>RMSE</th>
+          <th>R² Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for name, m in metrics.get('models', {}).items() %}
+        <tr {% if name == metrics.get('best_model') %}class="table-success fw-semibold"{% endif %}>
+          <td>{{ name }}</td>
+          <td>{{ m.mae }}</td>
+          <td>{{ m.mse }}</td>
+          <td>{{ m.rmse }}</td>
+          <td>{{ m.r2 }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center text-muted py-4">Run <code>python ml/train_model.py</code> to generate model metrics.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card card-modern p-3">
+      <h6 class="fw-bold mb-2">Random Forest Feature Importances</h6>
+      <img src="{{ url_for('static', filename='img/ml/model_comparison.png') }}" class="img-fluid rounded" alt="Random Forest Feature Importances">
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card card-modern p-3">
+      <h6 class="fw-bold mb-2">Actual vs Predicted Charges</h6>
+      <img src="{{ url_for('static', filename='img/ml/actual_vs_predicted.png') }}" class="img-fluid rounded" alt="Actual vs Predicted">
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card card-modern p-3">
+      <h6 class="fw-bold mb-2">Smoker vs Charges Distribution</h6>
+      <img src="{{ url_for('static', filename='img/ml/smoker_charges.png') }}" class="img-fluid rounded" alt="Smoker Charges">
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card card-modern p-3">
+      <h6 class="fw-bold mb-2">Feature Correlation Heatmap</h6>
+      <img src="{{ url_for('static', filename='img/ml/correlation_heatmap.png') }}" class="img-fluid rounded" alt="Correlation Heatmap">
+    </div>
+  </div>
+</div>
+{% endblock %}

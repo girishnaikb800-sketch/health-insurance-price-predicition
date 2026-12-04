@@ -1,0 +1,15 @@
+# Environment & Secrets
+env/.env
+.env
+
+# Local Databases
+backend/healthsure.db
+*.db
+*.sqlite
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/

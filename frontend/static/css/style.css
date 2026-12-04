@@ -1,0 +1,157 @@
+:root {
+  --hs-primary: #0d6efd;
+  --hs-primary-dark: #0a4bb5;
+  --hs-teal: #0ea5e9;
+  --hs-accent: #10b981;
+  --hs-bg: #f4f8fc;
+  --hs-sidebar: #0f2942;
+  --hs-card-shadow: 0 8px 24px rgba(15, 41, 66, 0.06);
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--hs-bg);
+  color: #1e293b;
+}
+
+.navbar-brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: #0f2942;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0d6efd, #0ea5e9);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.hero-section {
+  background: linear-gradient(135deg, #eef6ff 0%, #e0f2fe 55%, #f0fdf4 100%);
+  padding: 4.5rem 0 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card {
+  border: 0;
+  border-radius: 16px;
+  box-shadow: var(--hs-card-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: #fff;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(13, 110, 253, 0.12);
+}
+
+.feature-icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  background: #e0f2fe;
+  color: #0284c7;
+}
+
+/* Dashboard Layout */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  background: linear-gradient(180deg, #0f2942 0%, #163a5f 100%);
+  color: #e2e8f0;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar .nav-link {
+  color: #cbd5e1;
+  padding: 0.72rem 1.15rem;
+  border-radius: 10px;
+  margin: 0.18rem 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0.85rem 1.5rem;
+}
+
+.stat-card {
+  border: 0;
+  border-radius: 16px;
+  color: #fff;
+  box-shadow: var(--hs-card-shadow);
+}
+
+.stat-blue { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+.stat-green { background: linear-gradient(135deg, #059669, #10b981); }
+.stat-purple { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+.stat-amber { background: linear-gradient(135deg, #d97706, #f59e0b); }
+
+.card-modern {
+  border: 0;
+  border-radius: 16px;
+  box-shadow: var(--hs-card-shadow);
+  background: #fff;
+}
+
+.section-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+@media (max-width: 991.98px) {
+  .sidebar {
+    position: fixed;
+    left: -260px;
+    top: 0;
+    bottom: 0;
+    z-index: 1045;
+    transition: left 0.25s ease;
+  }
+  .sidebar.show {
+    left: 0;
+  }
+}

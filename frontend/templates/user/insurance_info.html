@@ -1,0 +1,33 @@
+{% extends "user/layout.html" %}
+{% block title %}Insurance Information — HealthSure{% endblock %}
+{% block page_title %}Insurance Information{% endblock %}
+
+{% block content %}
+<div class="card card-modern p-4 p-md-5">
+  <h4 class="fw-bold mb-3"><i class="fa-solid fa-book-medical text-primary me-2"></i>Understanding Health Insurance Premiums</h4>
+  <p class="text-secondary">
+    Health insurance premiums are influenced by demographic and health-related factors. In our Machine Learning model
+    trained on the Medical Cost Personal Dataset, the primary predictors are <strong>Age, BMI, Smoking Status, Sex, Number of Children, and Region</strong>.
+  </p>
+  <div class="row g-4 mt-2">
+    <div class="col-md-4">
+      <div class="p-3 bg-light rounded-4 h-100">
+        <h6 class="fw-bold text-primary"><i class="fa-solid fa-smoking me-2"></i>Smoking Impact</h6>
+        <p class="small text-muted mb-0">Smoking is typically the single largest driver of higher predicted medical insurance charges in the dataset.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="p-3 bg-light rounded-4 h-100">
+        <h6 class="fw-bold text-primary"><i class="fa-solid fa-weight-scale me-2"></i>BMI & Lifestyle</h6>
+        <p class="small text-muted mb-0">Maintaining a BMI in the Normal range (18.5–24.9) is generally associated with lower health risk indicators.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="p-3 bg-light rounded-4 h-100">
+        <h6 class="fw-bold text-primary"><i class="fa-solid fa-users me-2"></i>Age & Family</h6>
+        <p class="small text-muted mb-0">Premium estimates increase gradually with age and family coverage size.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

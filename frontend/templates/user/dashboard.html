@@ -1,0 +1,157 @@
+{% extends "user/layout.html" %}
+{% block title %}User Dashboard — HealthSure{% endblock %}
+{% block page_title %}User Dashboard{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+  <h3 class="fw-bold mb-1">Welcome Back!</h3>
+  <p class="text-muted mb-0">Hello, {{ user.full_name }}. Here is your health insurance prediction overview.</p>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat-card stat-blue p-4 h-100">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="small opacity-75">Total Predictions</div>
+          <div class="fs-2 fw-bold mt-1">{{ total_predictions }}</div>
+        </div>
+        <i class="fa-solid fa-chart-line fs-3 opacity-75"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat-card stat-green p-4 h-100">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="small opacity-75">Last Predicted Premium</div>
+          <div class="fs-3 fw-bold mt-1">₹{{ "{:,.0f}".format(last_premium) }}</div>
+        </div>
+        <i class="fa-solid fa-indian-rupee-sign fs-3 opacity-75"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat-card stat-purple p-4 h-100">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="small opacity-75">Average Estimated Premium</div>
+          <div class="fs-3 fw-bold mt-1">₹{{ "{:,.0f}".format(avg_premium) }}</div>
+        </div>
+        <i class="fa-solid fa-calculator fs-3 opacity-75"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat-card stat-amber p-4 h-100">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="small opacity-75">Risk Category</div>
+          <div class="fs-5 fw-bold mt-2">{{ latest_risk }}</div>
+        </div>
+        <i class="fa-solid fa-shield-heart fs-3 opacity-75"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-8">
+    <div class="card card-modern p-4 h-100">
+      <h6 class="fw-bold mb-3"><i class="fa-solid fa-chart-area text-primary me-2"></i>Your Prediction Overview</h6>
+      <canvas id="userTrendChart" height="120"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card card-modern p-4 h-100">
+      <h6 class="fw-bold mb-3"><i class="fa-solid fa-chart-pie text-primary me-2"></i>Risk Distribution</h6>
+      <canvas id="userRiskChart" height="180"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="card card-modern p-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h6 class="fw-bold mb-0">Recent Predictions</h6>
+    <a href="{{ url_for('history') }}" class="btn btn-sm btn-outline-primary">View All</a>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Date</th>
+          <th>Age</th>
+          <th>BMI</th>
+          <th>Smoking</th>
+          <th>Risk</th>
+          <th>Predicted Premium</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in recent_predictions %}
+        <tr>
+          <td>{{ p.created_at.strftime('%d-%m-%Y') }}</td>
+          <td>{{ p.inputs.age }}</td>
+          <td>{{ p.inputs.bmi }}</td>
+          <td>{{ p.inputs.smoking_status }}</td>
+          <td><span class="badge bg-{{ p.risk_assessment.badge }}">{{ p.risk_assessment.level }}</span></td>
+          <td class="fw-semibold">₹{{ "{:,.2f}".format(p.predicted_annual_inr) }}</td>
+          <td>
+            <a href="{{ url_for('prediction_result', pred_id=p._id) }}" class="btn btn-sm btn-primary">View</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="7" class="text-center text-muted py-4">
+            No predictions yet. <a href="{{ url_for('predict') }}">Create your first prediction!</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+fetch("{{ url_for('api_user_stats') }}")
+  .then(r => r.json())
+  .then(data => {
+    const trendCtx = document.getElementById("userTrendChart");
+    new Chart(trendCtx, {
+      type: "line",
+      data: {
+        labels: data.trend_labels.length ? data.trend_labels : ["No Data"],
+        datasets: [{
+          label: "Annual Premium (₹)",
+          data: data.trend_values.length ? data.trend_values : [0],
+          borderColor: "#0d6efd",
+          backgroundColor: "rgba(13, 110, 253, 0.12)",
+          fill: true,
+          tension: 0.35
+        }]
+      },
+      options: { responsive: true, plugins: { legend: { display: false } } }
+    });
+
+    const riskCtx = document.getElementById("userRiskChart");
+    new Chart(riskCtx, {
+      type: "doughnut",
+      data: {
+        labels: ["Low Risk", "Moderate Risk", "High Risk"],
+        datasets: [{
+          data: [
+            data.risk_counts["Low Risk"] || 0,
+            data.risk_counts["Moderate Risk"] || 0,
+            data.risk_counts["High Risk"] || 0
+          ],
+          backgroundColor: ["#10b981", "#f59e0b", "#ef4444"]
+        }]
+      },
+      options: { responsive: true, plugins: { legend: { position: "bottom" } } }
+    });
+  });
+</script>
+{% endblock %}

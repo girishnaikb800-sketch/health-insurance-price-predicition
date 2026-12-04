@@ -1,0 +1,59 @@
+{% extends "admin/layout.html" %}
+{% block title %}All Predictions — HealthSure{% endblock %}
+{% block page_title %}All Predictions{% endblock %}
+
+{% block content %}
+<div class="card card-modern p-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="fw-bold mb-0">All System Predictions</h5>
+    {% if duplicate_count and duplicate_count > 0 %}
+    <form method="POST" action="{{ url_for('admin_deduplicate_predictions') }}" onsubmit="return confirm('Remove {{ duplicate_count }} duplicate prediction(s)?');">
+      <button type="submit" class="btn btn-sm btn-warning">
+        <i class="fa-solid fa-broom me-1"></i> Remove Duplicates ({{ duplicate_count }})
+      </button>
+    </form>
+    {% endif %}
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>User</th>
+          <th>Date</th>
+          <th>Age</th>
+          <th>BMI</th>
+          <th>Smoking</th>
+          <th>Risk</th>
+          <th>Predicted Premium</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in predictions %}
+        <tr {% if p.is_duplicate %}class="table-warning"{% endif %}>
+          <td>
+            <code>{{ p._id|string|truncate(10, True, '') }}</code>
+            {% if p.is_duplicate %}<span class="badge bg-warning text-dark ms-1">Duplicate</span>{% endif %}
+          </td>
+          <td>{{ p.user_name }}<br><small class="text-muted">{{ p.user_email }}</small></td>
+          <td>{{ p.created_at.strftime('%d-%m-%Y') }}</td>
+          <td>{{ p.inputs.age }}</td>
+          <td>{{ p.inputs.bmi }}</td>
+          <td>{{ p.inputs.smoking_status }}</td>
+          <td><span class="badge bg-{{ p.risk_assessment.badge }}">{{ p.risk_assessment.level }}</span></td>
+          <td class="fw-bold">₹{{ "{:,.2f}".format(p.predicted_annual_inr) }}</td>
+          <td>
+            <form method="POST" action="{{ url_for('admin_delete_prediction', pred_id=p._id) }}" onsubmit="return confirm('Delete this prediction?');">
+              <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9" class="text-center text-muted py-4">No predictions recorded yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

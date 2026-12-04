@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" width="640" height="460">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#ccfbf1"/>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0d6efd"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="460" rx="28" fill="url(#bgGrad)"/>
+  <circle cx="520" cy="90" r="55" fill="#ffffff" opacity="0.5"/>
+  <circle cx="110" cy="380" r="70" fill="#ffffff" opacity="0.4"/>
+  <!-- Medical Shield -->
+  <path d="M320 65 L430 110 V225 C430 305 320 370 320 370 C320 370 210 305 210 225 V110 Z" fill="url(#shieldGrad)" opacity="0.95"/>
+  <rect x="304" y="145" width="32" height="100" rx="6" fill="#ffffff"/>
+  <rect x="270" y="179" width="100" height="32" rx="6" fill="#ffffff"/>
+  <!-- Family & Doctor silhouettes -->
+  <circle cx="155" cy="210" r="34" fill="#0f2942"/>
+  <path d="M100 355 C100 290 210 290 210 355 Z" fill="#0f2942"/>
+  <circle cx="485" cy="210" r="34" fill="#0f766e"/>
+  <path d="M430 355 C430 290 540 290 540 355 Z" fill="#0f766e"/>
+  <!-- Heartbeat line -->
+  <polyline points="60,405 180,405 215,365 250,435 285,380 315,405 580,405" fill="none" stroke="#0d6efd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
